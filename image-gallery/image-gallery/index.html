@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldframe | Photo Gallery</title>
+  <meta name="description" content="A responsive photo gallery with categories, search, photo effects and a lightbox.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Fieldframe</h1>
+    <p>A collection of landscapes, animals, buildings and food. Select any photo to view it full screen.</p>
+  </header>
+
+  <nav class="toolbar" aria-label="Gallery controls">
+    <div class="filters" id="filters" role="group" aria-label="Categories"></div>
+    <label class="search">
+      <span class="sr-only">Search photos</span>
+      <input type="search" id="search" placeholder="Search photos">
+    </label>
+  </nav>
+
+  <main>
+    <p class="status" id="status" aria-live="polite"></p>
+    <ul class="gallery" id="gallery"></ul>
+    <div class="empty" id="empty" hidden>
+      <p>No photos match your search.</p>
+      <button type="button" class="btn" id="reset">Show all photos</button>
+    </div>
+  </main>
+
+  <footer>Photos from Lorem Picsum. Built with HTML, CSS and JavaScript.</footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-top">
+      <span id="lbCount"></span>
+      <button type="button" class="icon-btn" id="close" aria-label="Close viewer">&#10005;</button>
+    </div>
+
+    <div class="lb-stage" id="stage">
+      <button type="button" class="icon-btn prev" id="prev" aria-label="Previous photo">&#8249;</button>
+      <img id="lbImage" src="data:," alt="">
+      <button type="button" class="icon-btn next" id="next" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <div class="lb-bottom">
+      <div>
+        <h2 id="lbTitle"></h2>
+        <p id="lbCategory"></p>
+      </div>
+      <div class="effects" id="effects" role="group" aria-label="Photo effects"></div>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
