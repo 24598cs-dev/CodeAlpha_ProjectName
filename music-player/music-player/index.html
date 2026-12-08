@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sideplay | Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="player">
+    <section class="deck" aria-label="Now playing">
+      <div class="record" id="record" aria-hidden="true"><div class="label"></div></div>
+
+      <div class="info" aria-live="polite">
+        <h1 id="title"></h1>
+        <p id="artist"></p>
+      </div>
+
+      <div class="progress">
+        <input type="range" id="progress" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+        <div class="times"><span id="current">0:00</span><span id="duration">0:00</span></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="toggle" id="shuffle" aria-pressed="false">Shuffle</button>
+        <button type="button" class="round" id="prev" aria-label="Previous song">
+          <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+        </button>
+        <button type="button" class="round play" id="play" aria-label="Play">
+          <svg viewBox="0 0 24 24"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button type="button" class="round" id="next" aria-label="Next song">
+          <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>
+        </button>
+        <button type="button" class="toggle" id="repeat" aria-pressed="false">Repeat</button>
+      </div>
+
+      <div class="volume">
+        <button type="button" class="toggle" id="mute" aria-pressed="false">Mute</button>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+        <span id="level">70%</span>
+      </div>
+
+      <p class="message" id="message" role="alert"></p>
+    </section>
+
+    <section class="queue" aria-labelledby="queueTitle">
+      <header>
+        <h2 id="queueTitle">Playlist</h2>
+        <label class="switch"><input type="checkbox" id="autoplay" checked> Autoplay</label>
+      </header>
+      <ol id="playlist"></ol>
+      <label class="add">Add songs from your device
+        <input type="file" id="files" accept="audio/*" multiple>
+      </label>
+    </section>
+  </main>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
